@@ -97,6 +97,8 @@ def test_cli_mock_default_exit_zero():
     assert "brake_pads" in proc.stdout
     assert "PASS" in proc.stdout
     assert "refine:" in proc.stdout
+    assert "verify: score=0.67 [#######...] hit=" in proc.stdout
+    assert "verify: score=1.00 [##########] hit=" in proc.stdout
 
 
 def test_cli_json_shape():
