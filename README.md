@@ -28,10 +28,10 @@ cues: rusty rotor, worn brake pad, caliper, wheel off
 must_tags: brake, pad, rotor
 
 draft:  A shop photo shows a brake, pad, shop part in a typical garage setup.
-verify: score=0.67 hit=['brake', 'pad'] miss=['rotor'] ok=False
+verify: score=0.67 [#######...] hit=['brake', 'pad'] miss=['rotor'] ok=False
 
 refine: Close-up of brake, pad, rotor: rusty rotor, with worn brake pad visible. Draft was incomplete; refined to name the parts.
-verify: score=1.00 hit=['brake', 'pad', 'rotor'] miss=[] ok=True
+verify: score=1.00 [##########] hit=['brake', 'pad', 'rotor'] miss=[] ok=True
 
 [mock] PASS — final caption names all must-tags.
 Shop note: Name the part before the rust story — pad vs rotor vs caliper.

@@ -11,6 +11,11 @@ from vision_caption_loop.loop import run_loop
 from vision_caption_loop.scenes import DEFAULT_SCENE_ID, SCENE_BANK, get_scene
 
 
+def _scorebar(score: float) -> str:
+    filled = round(score * 10)
+    return "[" + "#" * filled + "." * (10 - filled) + "]"
+
+
 def _format_text(result, mode: str) -> str:
     scene = result.scene
     lines: list[str] = []
@@ -20,7 +25,7 @@ def _format_text(result, mode: str) -> str:
     lines.append("")
     lines.append(f"draft:  {result.draft}")
     lines.append(
-        f"verify: score={result.draft_verdict.score:.2f} "
+        f"verify: score={result.draft_verdict.score:.2f} {_scorebar(result.draft_verdict.score)} "
         f"hit={list(result.draft_verdict.hit)} miss={list(result.draft_verdict.miss)} "
         f"ok={result.draft_verdict.ok}"
     )
@@ -28,7 +33,7 @@ def _format_text(result, mode: str) -> str:
         lines.append("")
         lines.append(f"refine: {result.final}")
         lines.append(
-            f"verify: score={result.final_verdict.score:.2f} "
+            f"verify: score={result.final_verdict.score:.2f} {_scorebar(result.final_verdict.score)} "
             f"hit={list(result.final_verdict.hit)} miss={list(result.final_verdict.miss)} "
             f"ok={result.final_verdict.ok}"
         )
